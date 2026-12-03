@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1441,7 +1441,7 @@ exceptions.</p>
 <p>returns the first available command.</p>
 <p>If a string is passed then that command will be checked for.</p>
 <h3 id="command_outputcommand-shellfalse-capture_stderrfalse-localizedfalse">command_output(command, shell=False, capture_stderr=False, localized=False)</h3>
-<p>Run a command and return its output as unicode.
+<p>Run a command and return its output as text.
 The command can either be supplied as a sequence or string.</p>
 <p>:param command: command to run can be a str or list
 :param shell: if <code>True</code> then command is run through the shell
@@ -1450,7 +1450,8 @@ The command can either be supplied as a sequence or string.</p>
 <p>A CommandError is raised if an error occurs</p>
 <h3 id="command_runcommand">command_run(command)</h3>
 <p>Runs a command and returns the exit code.
-The command can either be supplied as a sequence or string.</p>
+The command can either be supplied as a sequence or string.
+Its output is discarded, use <code>command_output()</code> to get it.</p>
 <p>An Exception is raised if an error occurs</p>
 <h3 id="composite_createitem">composite_create(item)</h3>
 <p>Create and return a Composite.</p>
@@ -1830,10 +1831,10 @@ value but by default we only want to show it to a certain precision.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.expand", "navigation.indexes", "navigation.sections", "navigation.tabs", "toc.follow", "toc.integrate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.expand", "navigation.indexes", "navigation.sections", "navigation.tabs", "toc.follow", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

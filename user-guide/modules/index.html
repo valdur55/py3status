@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1486,17 +1486,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#thunderbird_todos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        thunderbird_todos
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#timer" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1523,17 +1512,6 @@
     <span class="md-ellipsis">
       
         tor_rate
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#transmission" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        transmission
       
     </span>
   </a>
@@ -3713,8 +3691,8 @@ to help diabetes patients keep track of their blood glucose levels with ease.</p
 <li>
 <p><code>thresholds</code> specify color thresholds to use
     <em>(default {
-    "mg_dl": [(55, "bad"), (70, "degraded"), (80, "good"), (130, "degraded"), (180, "bad")],
-    "mmol_l": [(3.1, "bad"), (3.9, "degraded"), (4.4, "good"), (7.2, "degraded"), (10.0, "bad")],
+    "mg_dl": [(79, "bad"), (80, "good"), (181, "degraded"), (251, "orange")],
+    "mmol_l": [(4.4, "bad"), (4.5, "good"), (10.1, "degraded"), (14.0, "orange")],
     })</em></p>
 </li>
 <li>
@@ -7691,6 +7669,13 @@ playing song or video.</p>
 <p><code>python-gobject</code> Python Bindings for GLib/GObject/GIO/GTK+</p>
 </li>
 </ul>
+<p>Examples:</p>
+<pre><code># add buttons
+playerctl {
+    button_play_pause = 1
+    button_stop = 3
+}
+</code></pre>
 <p><strong>author</strong> jdholtz</p>
 <h2 id="pomodoro">pomodoro</h2>
 <p><img alt="pomodoro example 0" src="../screenshots/pomodoro-0.png" /></p>
@@ -8887,6 +8872,9 @@ For more information about inhibit idle see <code>man 5 sway</code></p>
 <p><code>{load15}</code> load average over the fifteen minutes</p>
 </li>
 <li>
+<p><code>{max_used_percent}</code> highest CPU, memory, or swap used percentage</p>
+</li>
+<li>
 <p><code>{mem_total}</code> total memory</p>
 </li>
 <li>
@@ -9119,215 +9107,6 @@ systemd vpn {
     task: https://taskwarrior.org/download/</p>
 <p><strong>author</strong> James Smith https://jazmit.github.io</p>
 <p><strong>license</strong> BSD</p>
-<h2 id="thunderbird_todos">thunderbird_todos</h2>
-<p><img alt="thunderbird_todos example 0" src="../screenshots/thunderbird_todos-0.png" /></p>
-<p>Display number of todos and more for Thunderbird.</p>
-<p>Configuration parameters:</p>
-<ul>
-<li>
-<p><code>cache_timeout</code> refresh interval for this module <em>(default 60)</em></p>
-</li>
-<li>
-<p><code>format</code> display format for this module <em>(default '{format_todo}')</em></p>
-</li>
-<li>
-<p><code>format_datetime</code> specify strftime formatting to use <em>(default {})</em></p>
-</li>
-<li>
-<p><code>format_separator</code> show separator if more than one <em>(default ' ')</em></p>
-</li>
-<li>
-<p><code>format_todo</code> display format for todos
-    <em>(default '\?if=!todo_completed {title}')</em></p>
-</li>
-<li>
-<p><code>profile</code> specify a profile path, otherwise first available profile
-    eg '~/.thunderbird/abcd1234.default' <em>(default None)</em></p>
-</li>
-<li>
-<p><code>sort</code> specify a tuple, eg ('placeholder_name', reverse_boolean)
-    to sort by; excluding placeholder indexes <em>(default ())</em></p>
-</li>
-<li>
-<p><code>thresholds</code> specify color thresholds to use <em>(default [])</em></p>
-</li>
-</ul>
-<p>Format placeholders:</p>
-<ul>
-<li>
-<p><code>{todo_total}</code>        eg 5</p>
-</li>
-<li>
-<p><code>{todo_completed}</code>    eg 2</p>
-</li>
-<li>
-<p><code>{todo_incompleted}</code>  eg 3</p>
-</li>
-<li>
-<p><code>{format_todo}</code>       format for todos</p>
-</li>
-</ul>
-<p>format_todo placeholders:</p>
-<ul>
-<li>
-<p><code>{index_total}</code>       eg 1, 2, 3</p>
-</li>
-<li>
-<p><code>{index_completed}</code>   eg 1, 2, 3</p>
-</li>
-<li>
-<p><code>{index_incompleted}</code> eg 1, 2, 3</p>
-</li>
-<li>
-<p><code>{alarm_last_ack}</code>    eg None, 1513291952000000</p>
-</li>
-<li>
-<p><code>{cal_id}</code>            eg 966bd855-5e71-4168-8072-c98f244ed825</p>
-</li>
-<li>
-<p><code>{flags}</code>             eg 4, 276</p>
-</li>
-<li>
-<p><code>{ical_status}</code>       eg None, IN-PROCESS, COMPLETED</p>
-</li>
-<li>
-<p><code>{id}</code>                eg 87e9bfc9-eaad-4aa6-ad5f-adbf6d7a11a5</p>
-</li>
-<li>
-<p><code>{last_modified}</code>     eg 1513276147000000</p>
-</li>
-<li>
-<p><code>{offline_journal}</code>   eg None</p>
-</li>
-<li>
-<p><code>{priority}</code>          eg None, # None=None, 0=None, 1=High, 5=Normal, 9=Low</p>
-</li>
-<li>
-<p><code>{privacy}</code>           eg None, CONFIDENTIAL</p>
-</li>
-<li>
-<p><code>{recurrence_id}</code>     eg None</p>
-</li>
-<li>
-<p><code>{recurrence_id_tz}</code>  eg None, UTC</p>
-</li>
-<li>
-<p><code>{time_created}</code>      eg 1513276147000000</p>
-</li>
-<li>
-<p><code>{title}</code>             eg New Task</p>
-</li>
-<li>
-<p><code>{todo_complete}</code>     eg None</p>
-</li>
-<li>
-<p><code>{todo_completed}</code>    eg None, 1513281528000000</p>
-</li>
-<li>
-<p><code>{todo_completed_tz}</code> eg None, UTC</p>
-</li>
-<li>
-<p><code>{todo_due}</code>          eg None, 1513292400000000</p>
-</li>
-<li>
-<p><code>{todo_due_tz}</code>       eg None, America/Chicago</p>
-</li>
-<li>
-<p><code>{todo_entry}</code>        eg None, 1513292400000000</p>
-</li>
-<li>
-<p><code>{todo_entry_tz}</code>     eg None, America/Chicago</p>
-</li>
-<li>
-<p><code>{todo_stamp}</code>        eg 1513276147000000</p>
-</li>
-</ul>
-<p>format_datetime placeholders:
-    KEY: alarm_last_ack, last_modified, time_created, todo,
-    todo_completed, todo_entry, todo_stamp
-    VALUE: % strftime characters to be translated, eg '%b %d' ----&gt; 'Dec 14'
-    SEE EXAMPLE BELOW: "show incompleted titles with last modified time"</p>
-<p>Color thresholds:</p>
-<ul>
-<li><code>xxx</code> print a color based on the value of <code>xxx</code> placeholder</li>
-</ul>
-<p>Requires:</p>
-<ul>
-<li><code>thunderbird</code> standalone mail and news reader</li>
-</ul>
-<p>Examples:</p>
-<pre><code># show number of incompleted titles
-thunderbird_todos {
-    format = '{todo_incompleted} incompleted todos'
-}
-
-# show rainbow number of incompleted titles
-thunderbird_todos {
-    format = '\?color=todo_incompleted {todo_incompleted} todos'
-    thresholds = [
-        (1, '#bababa'), (2, '#ffb3ba'), (3, '#ffdfba'), (4, '#ffffba'),
-        (5, '#baefba'), (6, '#baffc9'), (7, '#bae1ff'), (8, '#bab3ff')
-    ]
-}
-
-# show rainbow incompleted titles
-thunderbird_todos {
-    format_todo = '\?if=!todo_completed&amp;color=index_incompleted {title}'
-    thresholds = [
-        (1, '#bababa'), (2, '#ffb3ba'), (3, '#ffdfba'), (4, '#ffffba'),
-        (5, '#baefba'), (6, '#baffc9'), (7, '#bae1ff'), (8, '#bab3ff')
-    ]
-}
-
-# show incompleted titles with last modified time
-thunderbird_todos {
-    format_todo = '\?if=!todo_completed {title} {last_modified}'
-    format_datetime = {
-        'last_modified': '\?color=degraded last modified %-I:%M%P'
-    }
-}
-
-# show 'No todos'
-thunderbird_todos {
-    format = '{format_todo}|No todos'
-}
-
-# show completed titles and incompleted titles
-thunderbird_todos {
-    format_todo = '\?if=todo_completed&amp;color=good {title}|\?color=bad {title}'
-}
-
-# make todo blocks
-thunderbird_todos {
-    format = 'TODO {format_todo}'
-    format_todo = '\?if=todo_completed&amp;color=good ▰|\?color=bad ▰'
-    format_separator = ''
-}
-
-# display incompleted titles with any priority
-thunderbird_todos {
-    format_todo = '\?if=!todo_completed [\?if=priority&gt;0 {title}]'
-}
-
-# colorize titles based on priorities
-thunderbird_todos {
-    format_todo = '\?if=!todo_completed [\?color=priority {title}]'
-    thresholds = [(0, None), (1, 'red'), (5, None), (9, 'deepskyblue')]
-}
-
-# sort todos
-thunderbird_todos {
-    sort = ('last_modified', True) # sort by modified time: recent first
-    sort = ('priority', True)      # sort by priority: high to low
-    sort = ('title', False)        # sort by title: ABC to abc
-}
-
-# add your snippets here
-thunderbird_todos {
-    format = '...'
-}
-</code></pre>
-<p><strong>author</strong> mrt-prodz, lasers</p>
 <h2 id="timer">timer</h2>
 <p><img alt="timer example 0" src="../screenshots/timer-0.png" /></p>
 <p><img alt="timer example 1" src="../screenshots/timer-1-running.png" /></p>
@@ -9610,187 +9389,6 @@ timewarrior {
 </code></pre>
 <p><strong>author</strong> Felix Morgner &lt;felix.morgner@gmail.com&gt;</p>
 <p><strong>license</strong> 3-clause-BSD</p>
-<h2 id="transmission">transmission</h2>
-<p><img alt="transmission example 0" src="../screenshots/transmission-0.png" /></p>
-<p><img alt="transmission example 1" src="../screenshots/transmission-1-verifying.png" /></p>
-<p><img alt="transmission example 2" src="../screenshots/transmission-2-stopped.png" /></p>
-<p><img alt="transmission example 3" src="../screenshots/transmission-3-idle.png" /></p>
-<p>Display number of torrents and more.</p>
-<p>Configuration parameters:</p>
-<ul>
-<li>
-<p><code>arguments</code> additional arguments for the transmission-remote <em>(default None)</em></p>
-</li>
-<li>
-<p><code>button_next</code> mouse button to switch next torrent <em>(default None)</em></p>
-</li>
-<li>
-<p><code>button_previous</code> mouse button to switch previous torrent <em>(default None)</em></p>
-</li>
-<li>
-<p><code>button_run</code> mouse button to run the command on current torrent
-    <em>(default [(1, '--start'), (2, '--verify'), (3, '--stop')])</em></p>
-</li>
-<li>
-<p><code>cache_timeout</code> refresh interval for this module <em>(default 20)</em></p>
-</li>
-<li>
-<p><code>format</code> display format for this module <em>(default '{format_torrent}')</em></p>
-</li>
-<li>
-<p><code>format_separator</code> show separator if more than one <em>(default ' ')</em></p>
-</li>
-<li>
-<p><code>format_torrent</code> display format for torrents
-    <em>(default '[\?if=is_focused&amp;color=bad X] {status} {id} {name} {done}%')</em></p>
-</li>
-<li>
-<p><code>thresholds</code> specify color thresholds to use <em>(default [])</em></p>
-</li>
-</ul>
-<p>Format placeholders:</p>
-<ul>
-<li>
-<p><code>{torrent}</code> number of torrents</p>
-</li>
-<li>
-<p><code>{format_torrent}</code> format for torrents</p>
-</li>
-<li>
-<p><code>{up}</code> summary up traffic</p>
-</li>
-<li>
-<p><code>{down}</code> summary down traffic</p>
-</li>
-<li>
-<p><code>{have}</code> summary download</p>
-</li>
-</ul>
-<p>format_torrent placeholders:</p>
-<ul>
-<li>
-<p><code>{index}</code> torrent index, eg 1</p>
-</li>
-<li>
-<p><code>{id}</code> torrent id, eg 2</p>
-</li>
-<li>
-<p><code>{done}</code> torrent percent, eg 100%</p>
-</li>
-<li>
-<p><code>{have}</code> torrent download, 253 KB</p>
-</li>
-<li>
-<p><code>{eta}</code> torrent estimated time, eg Done, 1 min, etc</p>
-</li>
-<li>
-<p><code>{up}</code> torrent up traffic</p>
-</li>
-<li>
-<p><code>{down}</code> torrent down traffic</p>
-</li>
-<li>
-<p><code>{ratio}</code> torrent seed ratio</p>
-</li>
-<li>
-<p><code>{status}</code> torrent status, eg Idle, Downloading, Stopped, Verifying, etc</p>
-</li>
-<li>
-<p><code>{name}</code> torrent name, eg py3status-3.8.tar.gz</p>
-</li>
-</ul>
-<p>Color options:</p>
-<ul>
-<li><code>color_bad</code> current torrent</li>
-</ul>
-<p>Color thresholds:</p>
-<ul>
-<li><code>xxx</code> print a color based on the value of <code>xxx</code> placeholder</li>
-</ul>
-<p>Requires:</p>
-<ul>
-<li><code>transmission-cli</code>
-    fast, easy, and free bittorrent client (cli tools, daemon, web client)</li>
-</ul>
-<p>Examples:</p>
-<pre><code># add arguments
-transmission {
-    # We use 'transmission-remote --list'
-    # See `transmission-remote --help' for more information.
-    # Not all of the arguments will work here.
-    arguments = '--auth username:password --port 9091'
-}
-# see 'man transmission-remote' for more buttons
-transmission {
-    button_run = [
-        (1, '--start'),
-        (2, '--verify'),
-        (3, '--stop'),
-        (8, '--remove'),
-        (9, '--exit'),
-    ]
-}
-
-# open web-based transmission client
-transmission {
-    on_click 1 = 'exec xdg-open http://username:password@localhost:9091'
-}
-
-# add buttons
-transmission {
-    button_next = 5
-    button_previous = 4
-}
-
-# see 'man transmission-remote' for more buttons
-transmission {
-    # specify a script to run when a torrent finishes
-    on_click 9 = 'exec transmission-remote --torrent-done-script ~/file'
-
-    # use the alternate limits?
-    on_click 9 = 'exec transmission-remote --alt-speed'
-    on_click 10 = 'exec transmission-remote --no-alt-speed'
-}
-
-# show summary statistcs - up, down, have
-transmission {
-    format = '{format_torrent}'
-    format += '[\?color=#ffccff [\?not_zero  Up:{up}]'
-    format += '[\?not_zero  Down:{down}][\?not_zero  Have:{have}]]'
-}
-
-# add a format that sucks less than the default plain format
-transmission {
-    format_torrent = '[\?if=is_focused&amp;color=bad X ]'
-    format_torrent += '[[\?if=status=Idle&amp;color=degraded {status}]'
-    format_torrent += '|[\?if=status=Stopped&amp;color=bad {status}]'
-    format_torrent += '|[\?if=status=Downloading&amp;color=good {status}]'
-    format_torrent += '|[\?if=status=Verifying&amp;color=good {status}]'
-    format_torrent += '|\?color=degraded {status}]'
-    format_torrent += ' {name} [\?color=done {done}]'
-}
-
-# show percent thresholds
-transmission {
-    format_torrent = '{name} [\?color=done {done}]'
-    thresholds = [(0, 'bad'), (1, 'degraded'), (100, 'good')]
-}
-
-# download the rainbow
-transmission {
-    format_torrent = '[\?if=is_focused&amp;color=bad X ]'
-    format_torrent += '{status} [\?color=index {name}] [\?color=done {done}%]'
-    thresholds = {
-        'done': [(0, '#ffb3ba'), (1, '#ffffba'), (100, '#baefba')],
-        'index': [
-            (1, '#ffb3ba'), (2, '#ffdfba'), (3, '#ffffba'),
-            (4, '#baefba'), (5, '#baffc9'), (6, '#bae1ff'),
-            (7, '#bab3ff')
-        ]
-    }
-}
-</code></pre>
-<p><strong>author</strong> lasers</p>
 <h2 id="twitch">twitch</h2>
 <p><img alt="twitch example 0" src="../screenshots/twitch-0.png" /></p>
 <p><img alt="twitch example 1" src="../screenshots/twitch-1-offline.png" /></p>
@@ -10212,13 +9810,13 @@ vnstat {
     <em>(default None)</em></p>
 </li>
 <li>
-<p><code>command</code> Choose between "amixer", "pamixer" or "pactl".
+<p><code>command</code> Choose between "amixer", "pamixer", "pactl" or "wpctl".
     If None, try to guess based on available commands.
     <em>(default None)</em></p>
 </li>
 <li>
 <p><code>device</code> Device to use. Defaults value is backend dependent.
-    "aplay -L", "pactl list sinks short", "pamixer --list-sinks"
+    "aplay -L", "pactl list sinks short", "pamixer --list-sinks", "wpctl status -n"
     <em>(default None)</em></p>
 </li>
 <li>
@@ -10235,7 +9833,7 @@ vnstat {
 </li>
 <li>
 <p><code>max_volume</code> Allow the volume to be increased past 100% if available.
-    pactl and pamixer supports this. <em>(default 120)</em></p>
+    pactl, pamixer and wpctl support this. <em>(default 120)</em></p>
 </li>
 <li>
 <p><code>thresholds</code> Threshold for percent volume.
@@ -10269,6 +9867,9 @@ vnstat {
 </li>
 <li>
 <p><code>pamixer</code> pulseaudio command-line mixer like amixer</p>
+</li>
+<li>
+<p><code>wireplumber</code> provides wpctl, the PipeWire session manager control tool</p>
 </li>
 </ul>
 <p>Notes:
@@ -11078,8 +10679,8 @@ whatismyip {
     Some distributions require commands to be run with privileges. You can
     give commands some root rights to run without a password by editing
     sudoers file, i.e., <code>sudo visudo</code>, and add a line that requires sudo.
-    '&lt;user&gt; ALL=(ALL) NOPASSWD:/sbin/iw dev,/sbin/iw dev [a-z]<em> link'
-    '&lt;user&gt; ALL=(ALL) NOPASSWD:/sbin/ip addr list [a-z]</em>'</p>
+    '&lt;user&gt; ALL=(ALL) NOPASSWD:/sbin/iw dev,/sbin/iw dev [a-z]* link'
+    '&lt;user&gt; ALL=(ALL) NOPASSWD:/sbin/ip addr list [a-z]*'</p>
 <p><strong>author</strong> Markus Weimar &lt;mail@markusweimar.de&gt;</p>
 <p><strong>license</strong> BSD</p>
 <h2 id="window">window</h2>
@@ -12151,10 +11752,10 @@ Settings can be managed using "xscreensaver-demo".</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.expand", "navigation.indexes", "navigation.sections", "navigation.tabs", "toc.follow", "toc.integrate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.expand", "navigation.indexes", "navigation.sections", "navigation.tabs", "toc.follow", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
