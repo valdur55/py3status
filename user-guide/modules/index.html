@@ -573,6 +573,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#amd_smi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        amd_smi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#apt_updates" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -672,6 +683,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#cmatrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cmatrix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#cmus" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -764,6 +786,17 @@
     <span class="md-ellipsis">
       
         dpms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drivetemp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        drivetemp
       
     </span>
   </a>
@@ -1464,6 +1497,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tmux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tmux
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#tor_rate" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2138,6 +2182,118 @@ air_quality {
 </code></pre>
 <p><strong>author</strong> beetleman, lasers</p>
 <p><strong>license</strong> BSD</p>
+<h2 id="amd_smi">amd_smi</h2>
+<p><img alt="amd_smi example 0" src="../screenshots/amd_smi-0.png" /></p>
+<p><img alt="amd_smi example 1" src="../screenshots/amd_smi-1-raw_vram.png" /></p>
+<p><img alt="amd_smi example 2" src="../screenshots/amd_smi-2-raw_gtt.png" /></p>
+<p>Display AMD information currently exhibiting in the AMD GPUs.</p>
+<p>amdsmi, short for AMD System Management Interface, is a cross platform
+tool that supports all standard AMD driver-supported Linux distros.</p>
+<p>Configuration parameters:</p>
+<ul>
+<li>
+<p><code>cache_timeout</code> refresh interval for this module <em>(default 10)</em></p>
+</li>
+<li>
+<p><code>format</code> display format for this module <em>(default '{format_gpu}')</em></p>
+</li>
+<li>
+<p><code>format_gpu</code> display format for AMD GPUs
+    <em>(default '[{market_name} ][\?color=temperature_edge '
+    '{temperature_edge}°C] [\?color=gfx_activity {gfx_activity}%'
+    '|\?color=gpu_busy_percent {gpu_busy_percent}%]')</em></p>
+</li>
+<li>
+<p><code>format_gpu_separator</code> show separators between items;
+    booleans control native separators <em>(default ' ')</em></p>
+</li>
+<li>
+<p><code>memory_unit</code> specify memory unit, eg 'KiB', 'MiB', 'GiB', otherwise auto,
+    or None to leave values/units as-is <em>(default 'B')</em></p>
+</li>
+<li>
+<p><code>thresholds</code> specify color thresholds to use
+    <em>(default [(0, 'good'), (65, 'degraded'), (75, 'orange'), (85, 'bad')])</em></p>
+</li>
+</ul>
+<p>Format placeholders:</p>
+<ul>
+<li><code>{format_gpu}</code> format for AMD GPUs</li>
+</ul>
+<p>format_gpu placeholders:</p>
+<ul>
+<li>
+<p><code>{market_name}</code>       official product name</p>
+</li>
+<li>
+<p><code>{temperature_edge}</code>  core GPU temperature</p>
+</li>
+<li>
+<p><code>{gfx_activity}</code>      GPU usage percentage, not on every GPU</p>
+</li>
+<li>
+<p><code>{gpu_busy_percent}</code>  GPU usage percentage, not on every GPU</p>
+</li>
+<li>
+<p><code>{vram_used}</code>         VRAM used</p>
+</li>
+<li>
+<p><code>{vram_used_unit}</code>    VRAM used unit</p>
+</li>
+<li>
+<p><code>{vram_used_percent}</code> VRAM used percentage</p>
+</li>
+<li>
+<p><code>{vram_total}</code>        total VRAM</p>
+</li>
+<li>
+<p><code>{vram_total_unit}</code>   total VRAM unit</p>
+</li>
+<li>
+<p><code>{gtt_used}</code>          GTT used, system memory used by the GPU</p>
+</li>
+<li>
+<p><code>{gtt_used_unit}</code>     GTT used unit</p>
+</li>
+<li>
+<p><code>{gtt_used_percent}</code>  GTT used percentage</p>
+</li>
+<li>
+<p><code>{gtt_total}</code>         total GTT</p>
+</li>
+<li>
+<p><code>{gtt_total_unit}</code>    total GTT unit</p>
+<p>Run <code>python /path/to/amd_smi.py --list-fields</code> for a full list of
+supported field names. Not all supported field names will be usable.</p>
+</li>
+</ul>
+<p>Color thresholds:</p>
+<ul>
+<li><code>format_gpu</code>
+    <code>xxx</code>: print a color based on the value of AMD <code>xxx</code> field</li>
+</ul>
+<p>Requires:</p>
+<ul>
+<li><code>amdsmi</code> python library to query AMD devices</li>
+</ul>
+<p>Examples:</p>
+<pre><code># display used/total VRAM on dedicated GPUs
+amd_smi {
+    format_gpu = '{market_name} [\?color=temperature_edge '
+    format_gpu += '{temperature_edge}°C] '
+    format_gpu += '[\?color=vram_used_percent {vram_used_percent:.1f}%] '
+    format_gpu += '[{vram_used} {vram_used_unit}/{vram_total} {vram_total_unit}]'
+}
+
+# display used/total shared memory on integrated GPUs, their VRAM is small
+amd_smi {
+    format_gpu = '{market_name} [\?color=temperature_edge '
+    format_gpu += '{temperature_edge}°C] '
+    format_gpu += '[\?color=gtt_used_percent {gtt_used_percent:.1f}%] '
+    format_gpu += '[{gtt_used} {gtt_used_unit}/{gtt_total} {gtt_total_unit}]'
+}
+</code></pre>
+<p><strong>author</strong> lasers</p>
 <h2 id="apt_updates">apt_updates</h2>
 <p><img alt="apt_updates example 0" src="../screenshots/apt_updates-0.png" /></p>
 <p>Display number of pending updates for Debian based Distros.</p>
@@ -2824,6 +2980,56 @@ clock {
 </code></pre>
 <p><strong>author</strong> tobes ultrabug</p>
 <p><strong>license</strong> BSD</p>
+<h2 id="cmatrix">cmatrix</h2>
+<p><img alt="cmatrix example 0" src="../screenshots/cmatrix-0.png" /></p>
+<p>Display falling characters like The Matrix.</p>
+<p>Inspired by cmatrix. Each column is one cell of a drop falling past the bar:
+    a white head, then a trail that fades as it ages, then nothing until the next
+    drop. Drops vary in length and spacing, so every column rains at its own pace.</p>
+<p>Configuration parameters:</p>
+<ul>
+<li>
+<p><code>cache_timeout</code> refresh interval for this module <em>(default 0.2)</em></p>
+</li>
+<li>
+<p><code>color</code> specify a color to use, eg green or random <em>(default 'lime')</em></p>
+</li>
+<li>
+<p><code>format</code> display format for this module <em>(default '{matrix}')</em></p>
+</li>
+<li>
+<p><code>length</code> specify a number of columns to show <em>(default 20)</em></p>
+</li>
+</ul>
+<p>Format placeholders:</p>
+<ul>
+<li><code>{matrix}</code> falling characters</li>
+</ul>
+<p>Examples:</p>
+<pre><code># show a wider matrix in amber
+cmatrix {
+    color = &quot;orange&quot;
+    length = 40
+}
+
+# colorize red, like cmatrix -C red
+cmatrix {
+    color = &quot;red&quot;
+}
+
+# pick a random color on startup
+cmatrix {
+    color = &quot;random&quot;
+}
+
+# colorize rainbow, like cmatrix -r
+rainbow {
+    cycle_time = 0.1
+    force = True
+    cmatrix {}
+}
+</code></pre>
+<p><strong>author</strong> lasers</p>
 <h2 id="cmus">cmus</h2>
 <p><img alt="cmus example 0" src="../screenshots/cmus-0.png" /></p>
 <p><img alt="cmus example 1" src="../screenshots/cmus-1-paused.png" /></p>
@@ -3824,6 +4030,86 @@ do_not_disturb {
 </li>
 </ul>
 <p><strong>author</strong> Andre Doser &lt;dosera AT tf.uni-freiburg.de&gt;</p>
+<h2 id="drivetemp">drivetemp</h2>
+<p><img alt="drivetemp example 0" src="../screenshots/drivetemp-0.png" /></p>
+<p><img alt="drivetemp example 1" src="../screenshots/drivetemp-1-device.png" /></p>
+<p>Display drive temperatures.</p>
+<p>Read drive temperatures natively from the kernel hwmon interface. SATA
+drives report through the drivetemp driver and NVMe drives report through
+the nvme driver. No daemon or subprocess is needed.</p>
+<p>Configuration parameters:</p>
+<ul>
+<li>
+<p><code>cache_timeout</code> refresh interval for this module <em>(default 10)</em></p>
+</li>
+<li>
+<p><code>format</code> display format for this module <em>(default '{format_drive}')</em></p>
+</li>
+<li>
+<p><code>format_drive</code> display format for drives
+    <em>(default '{name} [\?color=temp {temp}°C]')</em></p>
+</li>
+<li>
+<p><code>format_drive_separator</code> show separators between items;
+    booleans control native separators <em>(default ' ')</em></p>
+</li>
+<li>
+<p><code>thresholds</code> specify color thresholds to use for spinning hard disks
+    (rotational) and solid state drives (solid), or a list to use for all
+    drives <em>(default {'rotational': [(0, 'deepskyblue'), (25, 'good'),
+    (41, 'degraded'), (46, 'bad')], 'solid': [(0, 'good'), (70, 'degraded'),
+    (80, 'bad')]})</em></p>
+</li>
+</ul>
+<p>Format placeholders:</p>
+<ul>
+<li><code>{format_drive}</code> format for drives</li>
+</ul>
+<p>format_drive placeholders:</p>
+<ul>
+<li>
+<p><code>{name}</code> name, eg ADATA SP550</p>
+</li>
+<li>
+<p><code>{device}</code> device, eg sda, nvme0n1</p>
+</li>
+<li>
+<p><code>{temp}</code> temperature, eg 44</p>
+</li>
+</ul>
+<p>Color thresholds:</p>
+<ul>
+<li><code>xxx</code> print a color based on the value of <code>xxx</code> placeholder</li>
+</ul>
+<p>Bible of HDD failures:
+    Hard disk temperatures higher than 45°C led to higher failure rates.
+    Temperatures lower than 25°C led to higher failure rates as well.
+    Aging hard disk drives (3 years and older) were much more prone to
+    failure when their average temperatures were 40°C and higher.</p>
+<pre><code>Hard disk manufacturers often state the operating temperatures of
+their hard disk drives to be between 0°C to 60°C. This can be misleading
+because what they mean is that your hard disk will function at these
+temperatures, but it doesn't tell you anything about how long they are
+going to survive at this range.
+</code></pre>
+<p>Backblaze:
+    There is not a correlation between operating temperature and failure rates.
+    The one exception is the Seagate Barracuda 1.5TB drives, which fail slightly
+    more when they run warmer. As long as you run drives well within their
+    allowed range of operating temperatures, keeping them cooler doesn’t matter.
+    https://www.backblaze.com/blog/hard-drive-temperature-does-it-matter/</p>
+<p>Examples:</p>
+<pre><code># show device paths instead of names
+drivetemp {
+    format_drive = '[/dev/{device}|{name}] [\?color=temp {temp}°C]'
+}
+
+# show more colors
+drivetemp {
+    gradients = True
+}
+</code></pre>
+<p><strong>author</strong> lasers</p>
 <h2 id="dropboxd_status">dropboxd_status</h2>
 <p><img alt="dropboxd_status example 0" src="../screenshots/dropboxd_status-0.png" /></p>
 <p><img alt="dropboxd_status example 1" src="../screenshots/dropboxd_status-1-busy.png" /></p>
@@ -8989,6 +9275,166 @@ timewarrior {
 # add your snippets here
 timewarrior {
     format = &quot;...&quot;
+}
+</code></pre>
+<p><strong>author</strong> lasers</p>
+<h2 id="tmux">tmux</h2>
+<p><img alt="tmux example 0" src="../screenshots/tmux-0.png" /></p>
+<p>Display information about your running terminal multiplexers.</p>
+<p>tmux is a terminal multiplexer: it enables a number of terminals to be
+created, accessed, and controlled from a single screen. tmux may be detached
+from a screen and continue running in the background, then later reattached.</p>
+<p>Configuration parameters:</p>
+<ul>
+<li>
+<p><code>cache_timeout</code> refresh interval for this module <em>(default 10)</em></p>
+</li>
+<li>
+<p><code>format</code> display format for this module
+    <em>(default '[\?color=session {session}s] {window}w {pane}p')</em></p>
+</li>
+<li>
+<p><code>format_buffer</code> display format for buffers <em>(default '{buffer_name}')</em></p>
+</li>
+<li>
+<p><code>format_buffer_separator</code> show separators between items;
+    booleans control native separators <em>(default ' ')</em></p>
+</li>
+<li>
+<p><code>format_client</code> display format for clients <em>(default '{client_termname}')</em></p>
+</li>
+<li>
+<p><code>format_client_separator</code> show separators between items;
+    booleans control native separators <em>(default ' ')</em></p>
+</li>
+<li>
+<p><code>format_pane</code> display format for panes <em>(default '{pane_title}')</em></p>
+</li>
+<li>
+<p><code>format_pane_separator</code> show separators between items;
+    booleans control native separators <em>(default ' ')</em></p>
+</li>
+<li>
+<p><code>format_session</code> display format for sessions <em>(default '{session_name}')</em></p>
+</li>
+<li>
+<p><code>format_session_separator</code> show separators between items;
+    booleans control native separators <em>(default ' ')</em></p>
+</li>
+<li>
+<p><code>format_window</code> display format for windows <em>(default '{window_name}')</em></p>
+</li>
+<li>
+<p><code>format_window_separator</code> show separators between items;
+    booleans control native separators <em>(default ' ')</em></p>
+</li>
+<li>
+<p><code>thresholds</code> specify color thresholds to use <em>(default [(0, 'bad'), (1, 'good')])</em></p>
+</li>
+</ul>
+<p>Format placeholders:</p>
+<ul>
+<li>
+<p><code>{buffer}</code>         number of buffers</p>
+</li>
+<li>
+<p><code>{client}</code>         number of clients</p>
+</li>
+<li>
+<p><code>{pane}</code>           number of panes</p>
+</li>
+<li>
+<p><code>{session}</code>        number of sessions</p>
+</li>
+<li>
+<p><code>{window}</code>         number of windows</p>
+</li>
+<li>
+<p><code>{format_buffer}</code>  format for buffers</p>
+</li>
+<li>
+<p><code>{format_client}</code>  format for clients</p>
+</li>
+<li>
+<p><code>{format_pane}</code>    format for panes</p>
+</li>
+<li>
+<p><code>{format_session}</code> format for sessions</p>
+</li>
+<li>
+<p><code>{format_window}</code>  format for windows</p>
+</li>
+</ul>
+<p>format_xxx placeholders:
+    See <code>man -P 'less +/^FORMATS' tmux</code> for a full list of tmux
+    variables to use. Not all tmux variables will be usable.</p>
+<p>Color thresholds:</p>
+<ul>
+<li><code>xxx</code> print a color based on the value of <code>xxx</code> placeholder, either a
+    count in <code>format</code> (eg <code>session</code>) or a value in <code>format_xxx</code>
+    (eg <code>session_windows</code>, <code>session_name</code>)</li>
+</ul>
+<p>Examples:</p>
+<pre><code># hide when tmux isn't running
+tmux {
+    format = '[\?if=session [\?color=session {session}s] {window}w {pane}p]'
+}
+
+# show window names, with the current window of each session in green
+tmux {
+    format = '{format_window}'
+    format_window = '[\?if=window_active [\?color=good {window_name}]'
+    format_window += '|{window_name}]'
+    format_window_separator = ', '
+}
+
+# show the current window of each session
+tmux {
+    format = '{format_window}'
+    format_window = '[\?if=window_active [\?color=darkgray {session_name}:]'
+    format_window += '{window_name}]'
+}
+
+# show attached sessions in green, detached ones in yellow
+tmux {
+    format = '{format_session}'
+    format_session = '[\?if=session_attached [\?color=good {session_name}]'
+    format_session += '|[\?color=degraded {session_name}]]'
+}
+
+# show detached sessions, eg ones you may have forgotten
+tmux {
+    format = '{format_session}'
+    format_session = '[\?if=!session_attached {session_name}]'
+}
+
+# show windows that rang the bell, in red
+tmux {
+    format = '{format_window}'
+    format_window = '[\?if=window_bell_flag [\?color=bad '
+    format_window += '{session_name}:{window_name}]]'
+}
+
+# show zoomed windows, in yellow
+tmux {
+    format = '{format_window}'
+    format_window = '[\?if=window_zoomed_flag [\?color=degraded '
+    format_window += '{window_name} (zoomed)]]'
+}
+
+# show windows with synchronized panes, in red
+tmux {
+    format = '{format_window}'
+    format_window = '[\?if=pane_synchronized [\?color=bad '
+    format_window += '{session_name}:{window_name} sync]]'
+}
+
+# show what is running in each window
+tmux {
+    format = '{format_pane}'
+    format_pane = '[\?if=pane_active [\?color=darkgray {window_name}:]'
+    format_pane += '{pane_current_command}]'
+    format_pane_separator = ', '
 }
 </code></pre>
 <p><strong>author</strong> lasers</p>
